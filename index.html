@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bar La Droguería</title>
+    <title>Bar La Droguería | Villa de Moya</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,10 +15,15 @@
     <header class="main-header" id="home-section">
         <div class="header-container">
             <div class="brand-container">
-                <img src="img/la drogueria.jpg" alt="Logo de Bar La Drogería" class="brand-logo">
+                <img src="img/la drogueria.jpg" alt="Logo de Bar La Droguería" class="brand-logo">
                 <span class="brand-title">La Droguería</span>
             </div>
-            <nav class="main-navigation">
+
+            <button type="button" class="hamburger-button" id="hamburger-button" aria-label="Abrir menú de navegación" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="main-navigation" id="main-navigation">
                 <ul>
                     <li><a href="#home-section">Inicio</a></li>
                     <li><a href="#about-section">Nosotros</a></li>
@@ -33,12 +39,12 @@
 
         <section class="welcome-section" id="about-section">
             <div class="welcome-text">
-                <h1>Bienvenidos La Droguería</h1>
-                <p>Tu cafetería de confianza en Moya.</p>
+                <h1>Bienvenidos a Bar La Droguería</h1>
+                <p>Tu cafetería y punto de encuentro de confianza en la Villa de Moya. Disfruta de repostería artesanal diaria, bocadillos recién hechos y el trato cercano de siempre.</p>
                 <a href="#menu-section" class="action-button"><i class="fa-solid fa-utensils"></i> Ver nuestra carta</a>
             </div>
             <div class="welcome-image">
-                <img src="img/ambiente.jpg" alt="Ambiente interior del bar La Drogería">
+                <img src="img/ambiente.jpg" alt="Ambiente interior del bar La Droguería">
             </div>
         </section>
 
@@ -47,93 +53,104 @@
             <div class="features-container">
                 <article class="feature-card">
                     <i class="fa-solid fa-cookie-bite feature-icon"></i>
-                    <h3>Dulces caseros</h3>
-                    <p>Elaborados diariamente</p>
+                    <h3>Dulces Caseros</h3>
+                    <p>Queques, truchas y galletas elaboradas diariamente en nuestro obrador.</p>
                 </article>
 
                 <article class="feature-card">
                     <i class="fa-solid fa-beer-mug-empty feature-icon"></i>
                     <h3>Cañas y Vinos</h3>
-                    <p>Un buen refrigerio y vinos variados</p>
+                    <p>Un buen refrigerio bien frío, cafés especiales y vinos variados de la tierra.</p>
                 </article>
 
                 <article class="feature-card">
                     <i class="fa-solid fa-heart feature-icon"></i>
                     <h3>Trato Cercano</h3>
-                    <p>Un espacio acogedor donde siempre te sentirás como en casa.</p>
+                    <p>Un espacio acogedor en Moya donde siempre te sentirás como en casa.</p>
                 </article>
             </div>
         </section>
 
         <section class="menu-section" id="menu-section">
             <h2>Nuestra Carta Destacada</h2>
+            <p class="section-subtitle">Gestiona las especialidades de la casa: añade nuevos productos, edita precios o elimina platos agotados.</p>
+
+            <form class="crud-form" id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label for="product-name">Plato o bebida</label>
+                    <input type="text" id="product-name" placeholder="Ej. Sándwich Vikingo" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Descripción</label>
+                    <input type="text" id="product-description" placeholder="Ej. Pan de molde tostado con pollo, queso y salsa especial" required>
+                </div>
+                <div class="form-group form-group-price">
+                    <label for="product-price">Precio (€)</label>
+                    <input type="number" id="product-price" step="0.10" min="0.10" placeholder="4.50" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-button" id="submit-button">
+                        <i class="fa-solid fa-plus"></i> Añadir producto
+                    </button>
+                    <button type="button" class="cancel-button hidden" id="cancel-button">
+                        <i class="fa-solid fa-xmark"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+
             <div class="table-container">
                 <table class="menu-table">
                     <thead>
                         <tr>
-                            <th>Plato / Tapa</th>
+                            <th>Plato / Bebida</th>
                             <th>Descripción</th>
                             <th>Precio</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Bocadillos</td>
-                            <td>Bocadillo de cualquier tipo con ingredientes modificables</td>
-                            <td>4.00 €</td>
-                        </tr>
-                        <tr>
-                            <td>Pulguita</td>
-                            <td>Pan de semillas de menor tamaño con ingredientes modificables</td>
-                            <td>2.00 €</td>
-                        </tr>
-                        <tr>
-                            <td>Chocolates</td>
-                            <td>Gran variedad de sabores de chocolates a la taza</td>
-                            <td>3.00 €</td>
-                        </tr>
-                        <tr>
-                            <td>Infusiones</td>
-                            <td>Selección amplia de infusiones tanto frias como calientes</td>
-                            <td>3.00 €</td>
-                        </tr>
+                    <tbody id="menu-table-body">
                     </tbody>
                 </table>
             </div>
+
+            <aside class="menu-notice">
+                <p><i class="fa-solid fa-circle-info"></i> Todos nuestros bocadillos y pulguitas permiten modificar ingredientes al gusto.</p>
+            </aside>
         </section>
 
         <section class="gallery-section" id="gallery-section">
             <h2>Galería de Imágenes</h2>
             <div class="gallery-grid">
                 <article class="gallery-card">
-                    <img src="img/sandwich vikingo.jpg" alt="Tapa variada de la casa">
+                    <img src="img/sandwich vikingo.jpg" alt="Sándwich vikingo de la casa">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/cafe.jpg" alt="Raciones tradicionales">
+                    <img src="img/cafe.jpg" alt="Café recién preparado">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/galleta corazon.jpg" alt="Bebidas y refrescos">
+                    <img src="img/galleta corazon.jpg" alt="Galleta artesanal con forma de corazón">
                 </article>
                 <article class="gallery-card">
                     <img src="img/cerveza.jpg" alt="Cerveza bien tirada">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/terraza.jpg" alt="Terraza exterior">
+                    <img src="img/terraza.jpg" alt="Terraza exterior en Moya">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/cafetera.jpg" alt="Café y desayunos">
+                    <img src="img/cafetera.jpg" alt="Cafetera profesional y desayunos">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/hamburguesa.jpg" alt="Hamburguesas caseras">
+                    <img src="img/hamburguesa.jpg" alt="Hamburguesa completa casera">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/truchas.jpg" alt="Aperitivos varios">
+                    <img src="img/truchas.jpg" alt="Truchas dulces tradicionales">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/queque.jpg" alt="Postres caseros">
+                    <img src="img/queque.jpg" alt="Queque casero recién horneado">
                 </article>
                 <article class="gallery-card">
-                    <img src="img/comedor.jpeg" alt="Comedor del establecimiento">
+                    <img src="img/comedor.jpeg" alt="Comedor interior del establecimiento">
                 </article>
             </div>
         </section>
@@ -144,15 +161,37 @@
                 <li><i class="fa-solid fa-clock"></i> <strong>Lunes a Jueves:</strong> 08:00 - 23:00</li>
                 <li><i class="fa-solid fa-clock"></i> <strong>Viernes y Sábados:</strong> 08:00 - 01:00</li>
                 <li><i class="fa-solid fa-calendar-xmark"></i> <strong>Domingos:</strong> Descanso del personal</li>
-                <li><i class="fa-solid fa-location-dot"></i> <strong>Dirección:</strong> Calle Principal de la Villa de
-                    Moya, Gran Canaria</li>
+                <li><i class="fa-solid fa-location-dot"></i> <strong>Dirección:</strong> Calle Principal de la Villa de Moya, Gran Canaria</li>
             </ul>
         </section>
 
     </main>
-
+    
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-block">
                 <h3>Bar La Droguería</h3>
-                <p>Tu bar de confianza con el mejor ambiente.</p>
+                <p>Tu bar y cafetería de confianza en la Villa de Moya con el mejor ambiente.</p>
+            </div>
+            <div class="footer-block">
+                <h3>Redes Sociales</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="footer-block">
+                <h3>Contacto</h3>
+                <p><i class="fa-solid fa-phone"></i> +34 928 61 12 34</p>
+                <p><i class="fa-solid fa-envelope"></i> contacto@barladrogueria.es</p>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 Bar La Droguería - Villa de Moya, Gran Canaria. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
